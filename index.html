@@ -6,8 +6,32 @@
  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"> </script>
  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"> </script>
+<style>
+#hack{position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;color:#ff2a2a;font-family:monospace;text-align:center;transition:opacity .4s}
+#hack.out{opacity:0}
+#hack svg{width:min(42vw,220px);height:auto;animation:blink .4s steps(1) infinite;filter:drop-shadow(0 0 24px #ff0000)}
+#hack .t{font-size:clamp(20px,5vw,34px);font-weight:bold;letter-spacing:.15em;animation:glitch .3s infinite}
+#hack .s{font-size:14px;color:#ff7a7a}
+#hack::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,0,0,.06) 0 2px,transparent 2px 4px)}
+@keyframes blink{50%{opacity:.15}}
+@keyframes glitch{0%{transform:none}25%{transform:translate(-2px,1px)}50%{transform:translate(2px,-1px)}75%{transform:translate(-1px,-1px)}}
+@media (prefers-reduced-motion:reduce){#hack svg,#hack .t{animation:none}}
+</style>
 </head>
 <body>
+<div id="hack" role="alert" aria-label="警告">
+ <svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 4 L96 86 L4 86 Z" fill="none" stroke="#ff2a2a" stroke-width="7" stroke-linejoin="round"/><rect x="45" y="30" width="10" height="32" rx="3" fill="#ff2a2a"/><circle cx="50" cy="73" r="5.5" fill="#ff2a2a"/></svg>
+ <div class="t">WARNING · 系統已被入侵</div>
+ <div class="s" id="hackline">&gt; injecting payload...</div>
+</div>
+<script>
+(function(){
+ var h=document.getElementById('hack'),l=document.getElementById('hackline'),m=['&gt; injecting payload...','&gt; bypassing firewall...','&gt; extracting memories...','&gt; access granted'],i=0;
+ var t=setInterval(function(){i++;if(i<m.length)l.innerHTML=m[i]},900);
+ setTimeout(function(){h.className='out'},3600);
+ setTimeout(function(){clearInterval(t);h.remove()},4000);
+})();
+</script>
  <div class="nav">
    <nav class="navbar navbar-inverse nav">
      <div class="navbar-header">
